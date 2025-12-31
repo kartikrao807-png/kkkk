@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & BASICS --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #111; /* Dark background for desktop contrast */
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* --- MOBILE CONTAINER --- */
+        /* This keeps the site looking like a phone app even on computer screens */
+        .app-container {
+            width: 100%;
+            max-width: 400px; /* Mobile width */
+            background-color: #fff;
+            position: relative;
+            overflow-x: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* --- SECTIONS (SLIDES) --- */
+        section {
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        h1, h2 { font-family: 'Playfair Display', serif; }
+
+        /* --- SLIDE 1: INTRO (Starry Night) --- */
+        /* Replicating Screenshot 148 */
+        #slide-intro {
+            background: linear-gradient(to bottom, #1a1a2e, #16213e);
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* CSS Stars Animation */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: twinkle 2s infinite ease-in-out;
+        }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        .year-title {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #f1c40f; /* Gold color */
+            margin-top: 10px;
+            text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+        }
+
+        .intro-text { letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; }
+        
+        /* Cute Cat Placeholder (CSS shape) */
+        .cat-box {
+            width: 100px;
+            height: 100px;
+            background: #ffb6b9;
+            margin: 20px auto;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        /* --- SLIDE 2: GREETING CARD --- */
+        /* Replicating Screenshot 149 */
+        #slide-greeting {
+            background-color: #fdf6e3; /* Cream paper color */
+            border: 10px solid #fdf6e3;
+        }
+
+        .card-frame {
+            border: 2px dashed #e74c3c;
+            padding: 2rem;
+            border-radius: 15px;
+            background: #fff;
+            width: 100%;
+        }
+
+        .greeting-title { color: #e74c3c; font-size: 2rem; margin-bottom: 1rem; }
+        
+        .food-graphic {
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .red-footer {
+            background-color: #ff2e2e;
+            width: 100%;
+            padding: 20px;
+            position: absolute;
+            bottom: 0;
+            color: white;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* --- SLIDE 3: SONGS / VIBES --- */
+        /* Replicating Screenshot 151 */
+        #slide-music {
+            background-color: #faf3e0;
+        }
+        
+        .music-header { font-size: 2.2rem; margin-bottom: 2rem; color: #4a4a4a; }
+        
+        /* Cassette Tape Card */
+        .tape-card {
+            background: #fff;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 4px 4px 0px #333;
+            transition: transform 0.2s;
+        }
+        .tape-card:hover { transform: translateY(-3px); }
+
+        .album-art { width: 50px; height: 50px; background: #e74c3c; border-radius: 5px; margin-right: 15px; }
+        .song-info { text-align: left; }
+        .song-title { font-weight: bold; font-family: 'Playfair Display'; font-size: 1.1rem; }
+        .song-artist { font-size: 0.8rem; color: #666; }
+
+        /* --- SLIDE 4: BUCKET LIST --- */
+        /* Replicating Screenshot 150 */
+        #slide-bucket {
+            background-color: #fff5e6;
+        }
+
+        .bucket-list {
+            list-style: none;
+            text-align: left;
+            width: 100%;
+        }
+
+        .bucket-item {
+            margin: 15px 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Custom Checkbox */
+        .bucket-item input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.5);
+            accent-color: #e74c3c;
+        }
+
+        .btn-next {
+            background-color: #ff2e2e;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            margin-top: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 46, 46, 0.4);
+        }
+
+        /* Navigation Arrows */
+        .scroll-hint {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.8rem;
+            opacity: 0.6;
+            animation: bob 1.5s infinite;
+        }
+        @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <section id="slide-intro">
+            <div class="star" style="top: 10%; left: 20%; width: 4px; height: 4px;"></div>
+            <div class="star" style="top: 30%; left: 80%; width: 3px; height: 3px; animation-delay: 0.5s;"></div>
+            <div class="star" style="top: 70%; left: 10%; width: 5px; height: 5px; animation-delay: 1s;"></div>
+            
+            <p class="intro-text">Happy New Year!</p>
+            <h1 class="year-title">2026</h1>
+            
+            <div class="cat-box">🐱</div> <div class="scroll-hint">Scroll Down ↓</div>
+        </section>
+
+        <section id="slide-greeting">
+            <div class="card-frame">
+                <div style="text-align: right; font-size: 0.8rem; color: #888;">Greetings</div>
+                <h2 class="greeting-title">Happy New Year To You!</h2>
+                
+                <div class="food-graphic">🍢</div> <p>Thanks for being part of my 2025. Now let's make 2026 even better!</p>
+                <p style="margin-top: 1rem; font-style: italic; color: #666;">Continue to see more surprises...</p>
+                <p style="font-size: 0.8rem; margin-top: 10px; color:#aaa;">~ Made with care ~</p>
+            </div>
+            <div class="red-footer">GREETINGS</div>
+        </section>
+
+        <section id="slide-music">
+            <p style="color: #e74c3c; font-weight: bold; letter-spacing: 1px;">Dedicated to You</p>
+            <h2 class="music-header">Songs That Match Your Vibes 🎵</h2>
+
+            <div class="tape-card">
+                <div class="album-art" style="background: #e17055;"></div>
+                <div class="song-info">
+                    <div class="song-title">High On You</div>
+                    <div class="song-artist">Good Vibes Only</div>
+                </div>
+            </div>
+
+            <div class="tape-card">
+                <div class="album-art" style="background: #fab1a0;"></div>
+                <div class="song-info">
+                    <div class="song-title">For a Reason</div>
+                    <div class="song-artist">Some moments just feel right</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="slide-bucket">
+            <h2 class="music-header">Goals for 2026<br>Bucket List</h2>
+            
+            <ul class="bucket-list">
+                <li class="bucket-item">
+                    <input type="checkbox" checked> 
+                    <span>🌍 Visit a place you've always wanted to see</span>
+                </li>
+                <li class="bucket-item">
+                    <input type="checkbox"> 
+                    <span>📚 Learn or read more consistently</span>
+                </li>
+                <li class="bucket-item">
+                    <input type="checkbox"> 
+                    <span>🧘 Take better care of your mind and body</span>
+                </li>
+                <li class="bucket-item">
+                    <input type="checkbox"> 
+                    <span>❤️ Spend quality time with people who matter</span>
+                </li>
+            </ul>
+
+            <button class="btn-next" onclick="finish()">LET'S GO! ➔</button>
+        </section>
+
+    </div>
+
+    <script>
+        function finish() {
+            alert("Yay! Here's to a great 2026!");
+        }
+    </script>
+</body>
+</html>
